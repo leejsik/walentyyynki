@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dla Kasi ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:white;height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center;font-family:Poppins}
+
+/* kafelki */
+.tileWrap{display:grid;grid-template-columns:repeat(10,1fr);position:absolute;width:100%;height:100%;z-index:-1}
+.tile{background:#0b0b0b;opacity:0;animation:tileIn .9s forwards}
+@keyframes tileIn{to{opacity:1}}
+
+.screen{position:absolute;width:100%;height:100%;display:flex;justify-content:center;align-items:center}
+
+.card{
+ padding:60px 80px;border-radius:30px;
+ background:rgba(255,255,255,.05);
+ backdrop-filter:blur(12px);
+ border:2px solid rgba(255,80,120,.6);
+ box-shadow:0 0 60px rgba(255,0,90,.5);
+ animation:fadeUp 1.4s ease forwards;opacity:0
+}
+@keyframes fadeUp{from{transform:translateY(60px);opacity:0}to{opacity:1}}
+
+h1{font-size:3rem;margin-bottom:40px}
+
+.buttons button{
+ padding:15px 40px;margin:10px;border:none;border-radius:30px;
+ font-size:20px;cursor:pointer;transition:.4s
+}
+.yes{background:#ff2e63;color:white}
+.no{background:#444;color:white}
+.buttons button:hover{transform:scale(1.1)}
+
+.hidden{opacity:0;pointer-events:none}
+
+/* SERCE */
+.bigHeart{
+ position:absolute;width:420px;height:380px;
+ transform:rotate(-45deg) scale(0);
+ background:linear-gradient(45deg,#ff2e63,#ff7aa2,#ff2e63);
+ box-shadow:0 0 60px #ff2e63,0 0 120px #ff2e63;
+ border-radius:40px;display:none
+}
+.bigHeart:before,.bigHeart:after{
+ content:"";position:absolute;width:420px;height:380px;background:inherit;border-radius:50%
+}
+.bigHeart:before{top:-200px}
+.bigHeart:after{left:200px}
+.showHeart{display:block;animation:heartPop 1.8s forwards}
+@keyframes heartPop{
+ 0%{transform:rotate(-45deg) scale(0)}
+ 100%{transform:rotate(-45deg) scale(1)}
+}
+
+#loveText{
+ position:absolute;font-family:'Great Vibes';
+ font-size:64px;opacity:0;
+ text-shadow:0 0 30px white,0 0 60px #ff2e63
+}
+.showText{animation:textGlow 2s forwards .8s}
+@keyframes textGlow{to{opacity:1;transform:scale(1.1)}}
+
+/* PRZYCISK */
+#goNextBtn{
+ position:absolute;
+ right:8%;
+ top:50%;
+ transform:translateY(-50%);
+ padding:18px 45px;
+ font-size:22px;
+ border:none;
+ border-radius:40px;
+ background:linear-gradient(45deg,#ff2e63,#ff7aa2);
+ color:white;
+ cursor:pointer;
+ box-shadow:0 0 25px #ff2e63,0 0 60px #ff2e63;
+ opacity:0;
+ pointer-events:none;
+ transition:1s;
+ animation:pulseBtn 1.5s infinite alternate;
+}
+#goNextBtn.showNextBtn{opacity:1;pointer-events:auto}
+@keyframes pulseBtn{
+ from{transform:translateY(-50%) scale(1)}
+ to{transform:translateY(-50%) scale(1.1)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="tileWrap" id="tiles"></div>
+
+<div id="questionScreen" class="screen">
+  <div class="card">
+    <h1>Kasiu… Czy zostaniesz moją Walentynką? ❤️</h1>
+    <div class="buttons">
+      <button class="yes" onclick="yesClick()">TAK</button>
+      <button class="no" onclick="noClick()">NIE</button>
+    </div>
+  </div>
+</div>
+
+<div id="bigHeart" class="bigHeart"></div>
+<h1 id="loveText">Kocham Cię Skarbie!</h1>
+
+<button id="goNextBtn" onclick="goNextPage()">Kliknij mnie 💕</button>
+
+<script>
+const wrap=document.getElementById('tiles');
+for(let i=0;i<100;i++){
+ const t=document.createElement('div');
+ t.className='tile';
+ t.style.animationDelay=i*0.02+'s';
+ wrap.appendChild(t)
+}
+
+function noClick(){
+ alert("Ta opcja jest niedostępna 😄");
+}
+
+function yesClick(){
+ document.getElementById('questionScreen').classList.add('hidden');
+ document.getElementById('bigHeart').classList.add('showHeart');
+ document.getElementById('loveText').classList.add('showText');
+ setTimeout(()=>{
+   document.getElementById('goNextBtn').classList.add('showNextBtn');
+ },1500);
+}
+
+function goNextPage(){
+ window.location.href="strona 2.html";
+}
+</script>
+</body>
+</html>
